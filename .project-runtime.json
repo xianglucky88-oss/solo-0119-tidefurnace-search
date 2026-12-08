@@ -22,6 +22,10 @@
     {
       "workflow_id": "ticket",
       "command": "python3 -m examples.demo ticket"
+    },
+    {
+      "workflow_id": "delivery",
+      "command": "python3 -m examples.demo delivery"
     }
   ]
 }
