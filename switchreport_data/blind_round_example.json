@@ -1,0 +1,159 @@
+{
+  "round_id": "BLIND-2026-12",
+  "default_depth": 3,
+  "thresholds": {
+    "min_net_improvement": 2,
+    "two_sided_p": 0.2
+  },
+  "areas": [
+    {
+      "area_id": "试验区甲",
+      "new_first_quota": 2,
+      "crews": [
+        {
+          "crew_id": "甲-一班",
+          "first_version": "new",
+          "tickets": [
+            {"ticket_id": "WO-1001", "depth": 3, "text": "阀座压力密封", "model": "K6", "role": "crew"},
+            {"ticket_id": "WO-1002", "depth": 2, "text": "驱动电机振动", "model": "K6", "role": "crew"}
+          ]
+        },
+        {
+          "crew_id": "甲-二班",
+          "first_version": "new",
+          "tickets": [
+            {"ticket_id": "WO-1003", "depth": 3, "text": "冷却回路温度", "model": "J1", "role": "lead"},
+            {"ticket_id": "WO-1004", "depth": 3, "text": "同文不同角色", "model": "J1", "role": "crew"}
+          ]
+        },
+        {
+          "crew_id": "甲-三班",
+          "first_version": "old",
+          "tickets": [
+            {"ticket_id": "WO-1005", "depth": 3, "text": "液压泵异响", "model": "K6", "role": "crew"},
+            {"ticket_id": "WO-1006", "depth": 3, "text": "传感器漂移", "model": "K6", "role": "crew"}
+          ]
+        },
+        {
+          "crew_id": "甲-四班",
+          "first_version": "old",
+          "tickets": [
+            {"ticket_id": "WO-1007", "depth": 3, "text": "固件升级失败", "model": "J1", "role": "lead"},
+            {"ticket_id": "WO-1008", "depth": 3, "text": "过滤器压差", "model": "J1", "role": "lead"}
+          ]
+        }
+      ]
+    },
+    {
+      "area_id": "试验区乙",
+      "new_first_quota": 1,
+      "crews": [
+        {
+          "crew_id": "乙-一班",
+          "first_version": "new",
+          "tickets": [
+            {"ticket_id": "WO-2001", "depth": 3, "text": "齿轮箱磨损", "model": "K6", "role": "crew"}
+          ]
+        },
+        {
+          "crew_id": "乙-二班",
+          "first_version": "old",
+          "tickets": [
+            {"ticket_id": "WO-2002", "depth": 3, "text": "联轴器对中", "model": "K6", "role": "crew"}
+          ]
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"ticket_id": "WO-1001", "version": "new", "delivery": "batch-1",
+     "ranking": [{"notice_id": "SB-71", "grade": 3, "rank": 1},
+                 {"notice_id": "SB-12", "grade": 1, "rank": 2},
+                 {"notice_id": "SB-40", "grade": 0, "rank": 3},
+                 {"notice_id": "SB-77", "grade": 2, "rank": 4}], "score": 0.82},
+    {"ticket_id": "WO-1001", "version": "old", "delivery": "batch-1",
+     "ranking": [{"notice_id": "SB-12", "grade": 1, "rank": 1},
+                 {"notice_id": "SB-40", "grade": 0, "rank": 2},
+                 {"notice_id": "SB-77", "grade": 2, "rank": 3},
+                 {"notice_id": "SB-71", "grade": 3, "rank": 4}], "score": 0.41},
+    {"ticket_id": "WO-1002", "version": "new",
+     "ranking": [{"notice_id": "SB-05", "grade": 1, "rank": 1},
+                 {"notice_id": "SB-19", "grade": 2, "rank": 2},
+                 {"notice_id": "SB-18", "grade": 1, "rank": 3}], "score": 0.55},
+    {"ticket_id": "WO-1002", "version": "old",
+     "ranking": [{"notice_id": "SB-05", "grade": 1, "rank": 1},
+                 {"notice_id": "SB-18", "grade": 1, "rank": 2},
+                 {"notice_id": "SB-19", "grade": 2, "rank": 3}], "score": 0.6},
+    {"ticket_id": "WO-1003", "version": "new",
+     "ranking": [{"notice_id": "SB-33", "grade": 2, "rank": 1},
+                 {"notice_id": "SB-27", "grade": 1, "rank": 2},
+                 {"notice_id": "SB-15", "grade": 1, "rank": 3}], "score": 0.7},
+    {"ticket_id": "WO-1003", "version": "old",
+     "ranking": [{"notice_id": "SB-27", "grade": 1, "rank": 1},
+                 {"notice_id": "SB-15", "grade": 1, "rank": 2},
+                 {"notice_id": "SB-39", "grade": 1, "rank": 3},
+                 {"notice_id": "SB-33", "grade": 2, "rank": 4}], "score": 0.38},
+    {"ticket_id": "WO-1004", "version": "new",
+     "ranking": [{"notice_id": "SB-61", "grade": 1, "rank": 1},
+                 {"notice_id": "SB-62", "grade": 0, "rank": 2},
+                 {"notice_id": "SB-63", "grade": 1, "rank": 3}]},
+    {"ticket_id": "WO-1004", "version": "old",
+     "ranking": [{"notice_id": "SB-62", "grade": 0, "rank": 1},
+                 {"notice_id": "SB-61", "grade": 1, "rank": 2},
+                 {"notice_id": "SB-63", "grade": 1, "rank": 3}]},
+    {"ticket_id": "WO-1005", "version": "new",
+     "ranking": [{"notice_id": "SB-08", "grade": 1, "rank": 1},
+                 {"notice_id": "SB-11", "grade": 1, "rank": 2},
+                 {"notice_id": "SB-10", "grade": 1, "rank": 3},
+                 {"notice_id": "SB-09", "grade": 2, "rank": 4}]},
+    {"ticket_id": "WO-1005", "version": "old",
+     "ranking": [{"notice_id": "SB-09", "grade": 2, "rank": 1},
+                 {"notice_id": "SB-08", "grade": 1, "rank": 2},
+                 {"notice_id": "SB-10", "grade": 1, "rank": 3},
+                 {"notice_id": "SB-11", "grade": 1, "rank": 4}]},
+    {"ticket_id": "WO-1006", "version": "new",
+     "ranking": [{"notice_id": "SB-21", "grade": 1, "rank": 1},
+                 {"notice_id": "SB-22", "grade": 1, "rank": 2},
+                 {"notice_id": "SB-23", "grade": 0, "rank": 3}]},
+    {"ticket_id": "WO-1006", "version": "old",
+     "ranking": [{"notice_id": "SB-22", "grade": 1, "rank": 1},
+                 {"notice_id": "SB-21", "grade": 1, "rank": 2},
+                 {"notice_id": "SB-23", "grade": 0, "rank": 3}]},
+    {"ticket_id": "WO-1007", "version": "new",
+     "ranking": [{"notice_id": "SB-50", "grade": 3, "rank": 1},
+                 {"notice_id": "SB-51", "grade": 1, "rank": 2},
+                 {"notice_id": "SB-52", "grade": 1, "rank": 3}]},
+    {"ticket_id": "WO-1007", "version": "old",
+     "ranking": [{"notice_id": "SB-51", "grade": 1, "rank": 1},
+                 {"notice_id": "SB-52", "grade": 1, "rank": 2},
+                 {"notice_id": "SB-55", "grade": 1, "rank": 3},
+                 {"notice_id": "SB-50", "grade": 3, "rank": 4}]},
+    {"ticket_id": "WO-1008", "version": "new",
+     "ranking": [{"notice_id": "SB-80", "grade": 1, "rank": 1},
+                 {"notice_id": "SB-81", "grade": 1, "rank": 2},
+                 {"notice_id": "SB-83", "grade": 1, "rank": 3},
+                 {"notice_id": "SB-82", "grade": 2, "rank": 4}]},
+    {"ticket_id": "WO-1008", "version": "old",
+     "ranking": [{"notice_id": "SB-82", "grade": 2, "rank": 1},
+                 {"notice_id": "SB-80", "grade": 1, "rank": 2},
+                 {"notice_id": "SB-81", "grade": 1, "rank": 3},
+                 {"notice_id": "SB-83", "grade": 1, "rank": 4}]},
+    {"ticket_id": "WO-2001", "version": "new",
+     "ranking": [{"notice_id": "SB-90", "grade": 2, "rank": 1},
+                 {"notice_id": "SB-91", "grade": 1, "rank": 2},
+                 {"notice_id": "SB-92", "grade": 0, "rank": 3}]},
+    {"ticket_id": "WO-2001", "version": "old",
+     "ranking": [{"notice_id": "SB-91", "grade": 1, "rank": 1},
+                 {"notice_id": "SB-92", "grade": 0, "rank": 2},
+                 {"notice_id": "SB-93", "grade": 1, "rank": 3},
+                 {"notice_id": "SB-90", "grade": 2, "rank": 4}]},
+    {"ticket_id": "WO-2002", "version": "new",
+     "ranking": [{"notice_id": "SB-95", "grade": 1, "rank": 1},
+                 {"notice_id": "SB-96", "grade": 1, "rank": 2},
+                 {"notice_id": "SB-97", "grade": 1, "rank": 3}]},
+    {"ticket_id": "WO-2002", "version": "old",
+     "ranking": [{"notice_id": "SB-96", "grade": 1, "rank": 1},
+                 {"notice_id": "SB-95", "grade": 1, "rank": 2},
+                 {"notice_id": "SB-97", "grade": 1, "rank": 3}]}
+  ]
+}

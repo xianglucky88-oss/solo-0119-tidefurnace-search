@@ -75,5 +75,9 @@
 | `tidefurnace_search/evaluation.py` | 逐条运行查询判断并输出宏平均 |
 | `tidefurnace_search/search.py` | 协同约束、召回、融合、证据和结果深度 |
 | `tidefurnace_search/fleet.py` | 在检索前解析通告修订的时间、机身序列号、固件与撤回范围 |
+| `tidefurnace_search/switchreport/loader.py` | 解析盲试登记、配额与两版离线结果的 JSON 输入 |
+| `tidefurnace_search/switchreport/engine.py` | 逐工单判定净改善/净退步/平局、班组汇总并裁决换版结论 |
+| `tidefurnace_search/switchreport/randomization.py` | 在配额约束的全部分配上做精确子集和计数与双侧随机化概率 |
+| `tidefurnace_search/switchreport/cli.py` | 读取盲试 JSON 并输出报告 JSON 与中文文本摘要 |
 
 用户可通过 `__init__.py` 导出的入口直接组合上述模块。示例数据及调用方式位于 `examples/demo.py`。验证覆盖离线示例的计算结果、边界和拒绝行为。自动化测试套件延后维护。

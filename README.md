@@ -37,4 +37,16 @@ for hit in search(index, '"pressure seal"', model='K6'):
 
 序列号两端均包含；固件上限与撤回日期均为排除边界。同一通告系列的最高适用修订在访问过滤之前确定。若该修订撤回或仅主管可见，普通工单不会回退到已被替代的旧指令。旧版仍可服务于未达到新修订固件要求的设备。
 
+## 换版盲试报告
+
+`tidefurnace_search/switchreport` 处理同一轮盲试：按工单编号核对两版排名与共同审阅等级，逐条报告指定深度内是否找到等级至少为 2 的通告及净改善/净退步/平局，保留平局班组，并给出各班组、各试验区与全轮“改善工单数比退步工单数多多少”。随机化对照范围是满足各试验区展示顺序配额的全部等可能分配，双侧概率、极端分配数与合法分配总数均由整数动态规划精确计算（含绝对值恰好相等的分配）。打乱交付顺序、重发相同记录或拆单交付不改变归属与结论；交换新旧版身份时改善与退步互换、双侧概率不变。
+
+```bash
+python3 -I -c "import runpy, sys; sys.path.insert(0, '.'); \
+  sys.argv=['cli','switchreport_data/blind_round_example.json','--text']; \
+  runpy.run_module('tidefurnace_search.switchreport.cli', run_name='__main__')"
+```
+
+输入示例位于 `switchreport_data/`（含一轮正常盲试与一轮带登记/数据错误的盲试），方法说明见 `tidefurnace_search/switchreport/README.md`。
+
 基线使用生产入口验证，自动化测试套件延后维护。

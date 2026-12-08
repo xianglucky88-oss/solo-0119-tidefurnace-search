@@ -1,0 +1,43 @@
+{
+  "round_id": "BLIND-2026-ERR",
+  "default_depth": 3,
+  "thresholds": {"min_net_improvement": 1, "two_sided_p": 0.05},
+  "areas": [
+    {
+      "area_id": "试验区丙",
+      "new_first_quota": 2,
+      "crews": [
+        {"crew_id": "丙-一班", "first_version": "new",
+         "tickets": [{"ticket_id": "WO-3001", "depth": 3}]},
+        {"crew_id": "丙-二班", "first_version": "new",
+         "tickets": [{"ticket_id": "WO-3002", "depth": 3}]},
+        {"crew_id": "丙-三班", "first_version": "old",
+         "tickets": [{"ticket_id": "WO-3003", "depth": 3}]}
+      ]
+    }
+  ],
+  "results": [
+    {"ticket_id": "WO-3001", "version": "new",
+     "ranking": [{"notice_id": "SB-1", "grade": 2, "rank": 1},
+                 {"notice_id": "SB-2", "grade": null, "rank": 2},
+                 {"notice_id": "SB-3", "grade": 1, "rank": 3}]},
+    {"ticket_id": "WO-3001", "version": "old",
+     "ranking": [{"notice_id": "SB-2", "grade": 1, "rank": 1},
+                 {"notice_id": "SB-1", "grade": 2, "rank": 2},
+                 {"notice_id": "SB-3", "grade": 1, "rank": 3}]},
+    {"ticket_id": "WO-3002", "version": "new",
+     "ranking": [{"notice_id": "SB-4", "grade": 2, "rank": 1}]},
+    {"ticket_id": "WO-3002", "version": "old",
+     "ranking": [{"notice_id": "SB-4", "grade": 1, "rank": 1}]},
+    {"ticket_id": "WO-3003", "version": "new",
+     "ranking": [{"notice_id": "SB-7", "grade": 1, "rank": 1},
+                 {"notice_id": "SB-8", "grade": 1, "rank": 2},
+                 {"notice_id": "SB-8", "grade": 1, "rank": 3}]},
+    {"ticket_id": "WO-3003", "version": "old",
+     "ranking": [{"notice_id": "SB-7", "grade": 1, "rank": 1},
+                 {"notice_id": "SB-8", "grade": 1, "rank": 2},
+                 {"notice_id": "SB-9", "grade": 1, "rank": 3}]},
+    {"ticket_id": "WO-GHOST", "version": "new",
+     "ranking": [{"notice_id": "SB-X", "grade": 2, "rank": 1}]}
+  ]
+}
