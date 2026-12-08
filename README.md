@@ -1,0 +1,35 @@
+# 潮炉检索
+
+供设备维修工程师检索离线故障通告。接受带机型与权限字段的通告，返回受约束的混合排序、原文命中位置和相关性度量。
+
+需要 Python 3.11 或更新版本。运行时只使用标准库。样例使用确定性的本地合成输入。
+
+```bash
+python3 -m compileall -q tidefurnace_search examples
+```
+
+在仓库根目录运行样例，程序将结果以 JSON 写到标准输出。
+
+| 操作 | 命令 | 可观察结果 |
+|---|---|---|
+| 通告索引与混合召回 | `python3 -m examples.demo search` | 返回受当前角色及机型过滤的通告排行 |
+| 短语证据定位 | `python3 -m examples.demo evidence` | 返回短语命中的原文及相对坐标 |
+| 相关性离线评估 | `python3 -m examples.demo report` | 返回逐查询和宏平均的排序质量 |
+
+## Python 调用
+
+```python
+from tidefurnace_search import Notice, build_index, search
+
+index = build_index([
+    Notice('TF-16', 'Valve seal', 'Measure the pressure seal before startup.', frozenset({'K6'})),
+])
+for hit in search(index, '"pressure seal"', model='K6'):
+    print(hit.key, hit.title, hit.excerpt.text, hit.excerpt.highlights)
+```
+
+- 通告提供唯一编号、标题、正文、适用机型集合及访问级别。`crew` 可以读取普通通告，`lead` 可以读取普通及主管通告。调用方负责从自己的认证结果传入角色。
+- 引号内的短语要求在单一字段中连续命中。摘要内的高亮使用 Python 字符下标，起点包含、终点排除。`excerpt.offset` 是摘要起点在原正文中的字符下标。
+- `evaluate` 接收 `(查询, 机型, 角色, {通告编号: 0–3 级判断})` 元组序列，返回逐查询及宏平均的 nDCG、召回率、MRR 和已判断比例。词项检索和字片段检索独立排名，再用名次融合。
+
+基线使用生产入口验证，自动化测试套件延后维护。
