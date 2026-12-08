@@ -150,6 +150,11 @@
       "id": "search",
       "path": "tidefurnace_search/search.py",
       "responsibility": "协同约束、召回、融合、证据和结果深度"
+    },
+    {
+      "id": "fleet",
+      "path": "tidefurnace_search/fleet.py",
+      "responsibility": "在检索前解析通告修订的时间、机身序列号、固件与撤回范围"
     }
   ],
   "workflows": [
@@ -220,6 +225,27 @@
       "success": "返回逐查询和宏平均的排序质量",
       "failure": "空判断集或错误等级引发 ValueError",
       "verification": "返回逐查询和宏平均的排序质量"
+    },
+    {
+      "id": "ticket",
+      "name": "按维修工单查询有效通告",
+      "entry": "python3 -m examples.demo ticket",
+      "module_ids": [
+        "fleet",
+        "documents",
+        "eligibility",
+        "index",
+        "search",
+        "results"
+      ],
+      "steps": [
+        "按工单时点和资产筛出适用修订",
+        "先确定有效修订和撤回状态，再检查角色",
+        "建立可见语料索引并返回维修证据"
+      ],
+      "success": "返回设备当前可见的有效通告、版本和原文证据",
+      "failure": "限制访问或撤回的现行通告阻止回退到同系列旧指令",
+      "verification": "核对新版生效日、旧固件和序列号界限；核对普通和主管的证据结果"
     }
   ],
   "complexity": {
@@ -231,7 +257,8 @@
       "解析带引号短语和普通设备查询",
       "构建稀疏倒排表和词项出现位置",
       "提供倒排排名的长度归一化与逆文档频率",
-      "装配字段索引与语料长度统计"
+      "装配字段索引与语料长度统计",
+      "在检索前解析通告修订的时间、机身序列号、固件与撤回范围"
     ]
   }
 }
